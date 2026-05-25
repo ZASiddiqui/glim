@@ -1,0 +1,28 @@
+{
+  /*** Preprocessing — MAX-DENSITY OFFLINE PROFILE ***
+  // Tuned for Livox Mid-360 forest plot mapping (DBH + canopy).
+  // Density floor at this stage is set by `downsample_resolution`.
+  */
+  "preprocess": {
+    // 0.02 m keeps trunk/leaf detail without the noise of going sub-cm on Livox returns.
+    "downsample_resolution": 0.02,
+    // Capture trunks the sensor is nearly touching (e.g. moving the rig past stems).
+    "distance_near_thresh": 0.05,
+    // Mid-360 effective range ≈ 70 m on diffuse targets; cutting beyond that drops noisy returns
+    // that otherwise pollute registration and bloat the map.
+    "distance_far_thresh": 80.0,
+    "use_random_grid_downsampling": false,
+    "random_downsample_target": 0,
+    "random_downsample_rate": 1.0,
+    // Outlier removal also kills sparse leaf/canopy returns; keep off for biomass work.
+    "enable_outlier_removal": false,
+    "outlier_removal_k": 10,
+    "outlier_std_mul_factor": 1.0,
+    "enable_cropbox_filter": false,
+    "crop_bbox_frame": "lidar",
+    "crop_bbox_min": [-1.0, -1.0, -1.0],
+    "crop_bbox_max": [1.0, 1.0, 1.0],
+    "k_correspondences": 20,
+    "num_threads": 8
+  }
+}
